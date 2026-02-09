@@ -1,0 +1,52 @@
+class Destination:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+class Booking:
+    def __init__(self, customer_name, destination, num_people):
+        self.customer_name = customer_name
+        self.destination = destination
+        self.num_people = num_people
+        self.total_cost = destination.price * num_people
+
+class TravelCompany:
+    def __init__(self, name):
+        self.name = name
+        self.destinations = []
+        self.bookings = []
+
+    def add_destination(self, name, price):
+        dest = Destination(name, price)
+        self.destinations.append(dest)
+        print(f"Added destination: {name} at ${price} per person.")
+
+    def book_trip(self, customer_name, dest_name, num_people):
+        dest = next((d for d in self.destinations if d.name == dest_name), None)
+        if dest:
+            booking = Booking(customer_name, dest, num_people)
+            self.bookings.append(booking)
+            print(f"Booked trip for {customer_name} to {dest_name}. Total: ${booking.total_cost}")
+        else:
+            print("Destination not found.")
+
+    def view_bookings(self):
+        if not self.bookings:
+            print("No bookings yet.")
+        else:
+            for b in self.bookings:
+                print(f"{b.customer_name}: {b.destination.name} for {b.num_people} people - ${b.total_cost}")
+
+    def total_revenue(self):
+        revenue = sum(b.total_cost for b in self.bookings)
+        print(f"Total revenue: ${revenue}")
+
+# Example usage
+if __name__ == "__main__":
+    company = TravelCompany("Adventure Travels")
+    company.add_destination("Paris", 500)
+    company.add_destination("Tokyo", 700)
+    company.book_trip("Alice", "Paris", 2)
+    company.book_trip("Bob", "Tokyo", 1)
+    company.view_bookings()
+    company.total_revenue()
